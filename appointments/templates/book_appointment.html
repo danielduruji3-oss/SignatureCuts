@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+</head>
+<body>
+    <h1>Book an Appointment</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <p>
+                <label>{{ field.label }}</label><br>
+                {{ field }}
+                {{ field.errors }}
+            </p>
+        {% endfor %}
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <p><a href="{% url 'home' %}">Back to Home</a></p>
+</body>
+</html>
