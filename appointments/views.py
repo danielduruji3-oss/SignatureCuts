@@ -13,10 +13,20 @@ def book_appointment(request):
         form = AppointmentForm(request.POST)
 
         if form.is_valid():
-            form.save()
-            messages.success(request, "Your appointment request has been received.")
-            return redirect("home")
+            appointment = form.save()
+
+            messages.success(
+                request,
+                f"Appointment booked successfully for {appointment.customer_name}!"
+            )
+
+            return redirect("book_appointment")
+
     else:
         form = AppointmentForm()
 
-    return render(request, "book_appointment.html", {"form": form})
+    return render(
+        request,
+        "book_appointment.html",
+        {"form": form}
+    )

@@ -264,7 +264,13 @@
         {% endfor %}
     {% endif %}
 
-    <form method="POST">
+   <form method="POST">
+    {% csrf_token %}
+
+    <!-- your form fields here -->
+
+    <button type="submit">Confirm Appointment</button>
+</form>
 
 
                     <div class="form-row">
