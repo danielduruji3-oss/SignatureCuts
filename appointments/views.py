@@ -1,4 +1,6 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import render, redirect
+
 from .forms import AppointmentForm
 
 
@@ -9,22 +11,17 @@ def home(request):
 def book_appointment(request):
 
     if request.method == "POST":
-
         form = AppointmentForm(request.POST)
 
         if form.is_valid():
+            form.save()
 
-            appointment = form.save()
-
-            return render(
+            messages.success(
                 request,
-                "book_appointment.html",
-                {
-                    "form": AppointmentForm(),
-                    "success": True,
-                    "appointment": appointment,
-                }
+                "Your appointment has been booked successfully!"
             )
+
+            return redirect("book_appointment")
 
     else:
         form = AppointmentForm()
@@ -32,7 +29,5 @@ def book_appointment(request):
     return render(
         request,
         "book_appointment.html",
-        {
-            "form": form,
-        }
+        {"form": form}
     )
