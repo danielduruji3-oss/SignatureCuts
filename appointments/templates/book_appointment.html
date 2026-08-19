@@ -4,7 +4,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Book Appointment | Signature Cuts</title>
 
@@ -17,194 +19,179 @@
         body {
             margin: 0;
             padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #070d18;
-            color: #ffffff;
+            width: 100%;
+            min-height: 100%;
         }
 
         body {
-            min-height: 100vh;
+            background: #050b14;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
         .page {
-            width: 100%;
             min-height: 100vh;
-            padding: 55px 20px;
+            padding: 60px 20px;
         }
 
-        .container {
-            width: 100%;
-            max-width: 850px;
-            margin: 0 auto;
+        .header {
+            text-align: center;
+            margin-bottom: 45px;
         }
 
         .brand {
-            text-align: center;
-            color: #1687ff;
+            color: #168cff;
             font-size: 15px;
             font-weight: 700;
-            letter-spacing: 5px;
+            letter-spacing: 6px;
             margin-bottom: 25px;
         }
 
-        h1 {
-            text-align: center;
-            font-size: 44px;
+        .header h1 {
             margin: 0 0 18px;
-            color: #ffffff;
+            font-size: 48px;
+            line-height: 1.1;
+            font-weight: 700;
         }
 
-        .subtitle {
-            text-align: center;
-            color: #a9c0df;
-            font-size: 18px;
-            margin-bottom: 45px;
+        .header p {
+            margin: 0;
+            color: #a9c4e5;
+            font-size: 19px;
         }
 
         .booking-card {
             width: 100%;
-            background: #0e192b;
-            border: 1px solid #263953;
-            border-radius: 15px;
+            max-width: 920px;
+            margin: 0 auto;
+            background: #0d192b;
+            border: 1px solid #263b58;
+            border-radius: 18px;
             padding: 42px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
-        }
-
-        .messages {
-            margin-bottom: 25px;
-        }
-
-        .success {
-            background: #123d28;
-            border: 1px solid #287a4b;
-            color: #8ff0b2;
-            padding: 15px;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        .error-message {
-            background: #421c20;
-            border: 1px solid #8d343c;
-            color: #ffadb3;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            gap: 28px 24px;
+        }
+
+        .form-group {
             width: 100%;
         }
 
-        .field {
-            width: 100%;
-            min-width: 0;
-        }
-
-        .field.full {
+        .form-group.full {
             grid-column: 1 / -1;
         }
 
-        .field label {
+        label {
             display: block;
-            margin-bottom: 9px;
-            font-size: 15px;
-            font-weight: 700;
+            margin-bottom: 10px;
             color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
         }
 
-        .field input,
-        .field select,
-        .field textarea {
+        .required {
+            color: #168cff;
+        }
+
+        .form-control {
             display: block;
             width: 100%;
-            min-height: 52px;
-            padding: 13px 15px;
-            margin: 0;
-            border: 1px solid #304765;
-            border-radius: 8px;
-            background: #07101e;
+            height: 54px;
+            padding: 0 16px;
+            border: 1px solid #304866;
+            border-radius: 9px;
+            background: #07111f;
             color: #ffffff;
             font-size: 16px;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
-            border-color: #1687ff;
-            box-shadow: 0 0 0 3px rgba(22, 135, 255, 0.15);
+        .form-control:focus {
+            border-color: #168cff;
+            box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.15);
         }
 
-        .field select {
+        select.form-control {
             cursor: pointer;
+            appearance: auto;
         }
 
-        .field select option {
-            background: #07101e;
-            color: #ffffff;
+        input[type="date"],
+        input[type="time"] {
+            color-scheme: dark;
         }
 
-        .field textarea {
-            min-height: 120px;
-            resize: vertical;
+        .error {
+            margin-top: 7px;
+            color: #ff6b6b;
+            font-size: 14px;
         }
 
-        .help-text {
-            display: block;
-            margin-top: 6px;
-            color: #8498b5;
-            font-size: 13px;
+        .messages {
+            margin-bottom: 25px;
         }
 
-        .field-error {
-            display: block;
-            color: #ff8d96;
-            font-size: 13px;
-            margin-top: 6px;
+        .success-message {
+            padding: 14px 18px;
+            border-radius: 8px;
+            background: #123d2a;
+            border: 1px solid #1e7a4e;
+            color: #8ff0ba;
+            text-align: center;
         }
 
         .submit-button {
-            display: block;
+            grid-column: 1 / -1;
             width: 100%;
-            min-height: 55px;
-            margin-top: 30px;
-            padding: 15px 20px;
+            height: 58px;
+            margin-top: 5px;
             border: none;
-            border-radius: 8px;
-            background: #1687ff;
+            border-radius: 9px;
+            background: #168cff;
             color: #ffffff;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 700;
             cursor: pointer;
             transition: background 0.2s, transform 0.2s;
         }
 
         .submit-button:hover {
-            background: #0874e5;
-            transform: translateY(-1px);
+            background: #0879e8;
+        }
+
+        .submit-button:active {
+            transform: scale(0.99);
         }
 
         .back-link {
-            display: block;
+            grid-column: 1 / -1;
             text-align: center;
-            margin-top: 25px;
-            color: #1687ff;
+            margin-top: -5px;
+        }
+
+        .back-link a {
+            color: #168cff;
             text-decoration: none;
             font-size: 16px;
         }
 
-        .back-link:hover {
+        .back-link a:hover {
             text-decoration: underline;
         }
 
-        .required {
-            color: #1687ff;
+        .no-options {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: #241b0b;
+            border: 1px solid #5b4214;
+            color: #f5ca6b;
+            text-align: center;
         }
 
         @media (max-width: 700px) {
@@ -212,13 +199,12 @@
                 padding: 35px 15px;
             }
 
-            h1 {
+            .header h1 {
                 font-size: 34px;
             }
 
-            .subtitle {
+            .header p {
                 font-size: 16px;
-                margin-bottom: 30px;
             }
 
             .booking-card {
@@ -227,10 +213,12 @@
 
             .form-grid {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 22px;
             }
 
-            .field.full {
+            .form-group.full,
+            .submit-button,
+            .back-link {
                 grid-column: auto;
             }
         }
@@ -241,83 +229,146 @@
 
 <div class="page">
 
-    <div class="container">
-
-        <div class="brand">
-            SIGNATURE CUTS
-        </div>
+    <div class="header">
+        <div class="brand">SIGNATURE CUTS</div>
 
         <h1>Book an Appointment</h1>
 
-        <p class="subtitle">
+        <p>
             Choose your barber, service and preferred time.
         </p>
+    </div>
 
-        <div class="booking-card">
 
-            {% if messages %}
-                <div class="messages">
-                    {% for message in messages %}
-                        <div class="success">
-                            {{ message }}
-                        </div>
+    <div class="booking-card">
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="success-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <!-- CUSTOMER NAME -->
+                <div class="form-group">
+                    <label for="{{ form.customer_name.id_for_label }}">
+                        Customer name <span class="required">*</span>
+                    </label>
+
+                    {{ form.customer_name }}
+
+                    {% for error in form.customer_name.errors %}
+                        <div class="error">{{ error }}</div>
                     {% endfor %}
                 </div>
-            {% endif %}
 
-            {% if form.non_field_errors %}
-                <div class="error-message">
-                    {{ form.non_field_errors }}
-                </div>
-            {% endif %}
 
-            <form method="POST" action="">
-                {% csrf_token %}
+                <!-- CUSTOMER PHONE -->
+                <div class="form-group">
+                    <label for="{{ form.customer_phone.id_for_label }}">
+                        Customer phone <span class="required">*</span>
+                    </label>
 
-                <div class="form-grid">
+                    {{ form.customer_phone }}
 
-                    {% for field in form %}
-
-                        <div class="field">
-
-                            <label for="{{ field.id_for_label }}">
-                                {{ field.label }}
-                                {% if field.field.required %}
-                                    <span class="required">*</span>
-                                {% endif %}
-                            </label>
-
-                            {{ field }}
-
-                            {% if field.help_text %}
-                                <span class="help-text">
-                                    {{ field.help_text }}
-                                </span>
-                            {% endif %}
-
-                            {% for error in field.errors %}
-                                <span class="field-error">
-                                    {{ error }}
-                                </span>
-                            {% endfor %}
-
-                        </div>
-
+                    {% for error in form.customer_phone.errors %}
+                        <div class="error">{{ error }}</div>
                     {% endfor %}
-
                 </div>
 
+
+                <!-- BARBER -->
+                <div class="form-group">
+                    <label for="{{ form.barber.id_for_label }}">
+                        Barber <span class="required">*</span>
+                    </label>
+
+                    {{ form.barber }}
+
+                    {% for error in form.barber.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+
+                <!-- SERVICE -->
+                <div class="form-group">
+                    <label for="{{ form.service.id_for_label }}">
+                        Service <span class="required">*</span>
+                    </label>
+
+                    {{ form.service }}
+
+                    {% for error in form.service.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+
+                <!-- DATE -->
+                <div class="form-group">
+                    <label for="{{ form.appointment_date.id_for_label }}">
+                        Appointment date <span class="required">*</span>
+                    </label>
+
+                    {{ form.appointment_date }}
+
+                    {% for error in form.appointment_date.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+
+                <!-- TIME -->
+                <div class="form-group">
+                    <label for="{{ form.appointment_time.id_for_label }}">
+                        Appointment time <span class="required">*</span>
+                    </label>
+
+                    {{ form.appointment_time }}
+
+                    {% for error in form.appointment_time.errors %}
+                        <div class="error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+
+                <!-- NON-FIELD ERRORS -->
+                {% if form.non_field_errors %}
+                    <div class="form-group full">
+                        {% for error in form.non_field_errors %}
+                            <div class="error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+
+                <!-- SUBMIT -->
                 <button type="submit" class="submit-button">
                     Confirm Appointment
                 </button>
 
-            </form>
 
-            <a href="/" class="back-link">
-                ← Back to Home
-            </a>
+                <!-- BACK -->
+                <div class="back-link">
+                    <a href="{% url 'home' %}">
+                        ← Back to Home
+                    </a>
+                </div>
 
-        </div>
+            </div>
+
+        </form>
 
     </div>
 

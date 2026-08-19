@@ -4,15 +4,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Signature Cuts | Premium Barber Experience</title>
 
     <style>
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
         }
 
         html {
@@ -20,79 +20,84 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #070d18;
+            margin: 0;
+            padding: 0;
+            background: #050b14;
             color: #ffffff;
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
         /* =========================
            NAVIGATION
         ========================= */
 
-        header {
+        .navbar {
             width: 100%;
-            background: #050b15;
-            border-bottom: 1px solid #1b2a40;
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            background: #050b14;
+            border-bottom: 1px solid #18263a;
             position: relative;
             z-index: 10;
         }
 
-        .navbar {
-            width: 100%;
-            max-width: 1400px;
-            margin: auto;
-            min-height: 80px;
-            padding: 12px 40px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
+        .logo-area {
             display: flex;
             align-items: center;
             gap: 14px;
+            text-decoration: none;
         }
 
-        .brand img {
+        .logo {
             width: 48px;
             height: 48px;
             object-fit: contain;
             display: block;
         }
 
+        .logo-fallback {
+            display: none;
+            width: 48px;
+            height: 48px;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #168cff;
+            border-radius: 50%;
+            color: #168cff;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
         .brand-name {
-            font-size: 21px;
+            color: #ffffff;
+            font-size: 22px;
             font-weight: 800;
             letter-spacing: 1px;
-            color: #ffffff;
         }
 
         .brand-name span {
-            color: #1687ff;
+            color: #168cff;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 35px;
+            gap: 38px;
         }
 
         .nav-links a {
             color: #ffffff;
-            font-weight: 700;
+            text-decoration: none;
             font-size: 16px;
+            font-weight: 700;
             transition: color 0.2s;
         }
 
         .nav-links a:hover {
-            color: #1687ff;
+            color: #168cff;
         }
 
         /* =========================
@@ -100,134 +105,105 @@
         ========================= */
 
         .hero {
-            min-height: 650px;
+            min-height: calc(100vh - 82px);
+            position: relative;
             display: flex;
             align-items: center;
+            overflow: hidden;
+        }
 
-            background:
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background-image:
                 linear-gradient(
                     90deg,
-                    rgba(5, 11, 21, 0.98) 0%,
-                    rgba(5, 11, 21, 0.88) 45%,
-                    rgba(5, 11, 21, 0.55) 100%
+                    rgba(5, 11, 20, 0.98) 0%,
+                    rgba(5, 11, 20, 0.88) 45%,
+                    rgba(5, 11, 20, 0.72) 100%
                 ),
-                #0a1423;
-
-            border-bottom: 1px solid #17263b;
+                url("{% static 'images/barber.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.9;
         }
 
         .hero-content {
+            position: relative;
+            z-index: 2;
             width: 100%;
-            max-width: 1400px;
-            margin: auto;
-            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 7%;
         }
 
-        .hero-small {
-            color: #1687ff;
+        .eyebrow {
+            color: #168cff;
             font-size: 15px;
             font-weight: 800;
-            letter-spacing: 5px;
-            margin-bottom: 20px;
+            letter-spacing: 6px;
+            margin-bottom: 28px;
         }
 
         .hero h1 {
-            max-width: 750px;
-            font-size: clamp(48px, 7vw, 82px);
-            line-height: 1.02;
-            margin-bottom: 25px;
+            margin: 0;
+            max-width: 850px;
+            font-size: clamp(55px, 7vw, 92px);
+            line-height: 0.98;
             font-weight: 800;
+            letter-spacing: -3px;
         }
 
-        .hero h1 span {
-            color: #1687ff;
+        .hero h1 .blue {
+            color: #168cff;
         }
 
-        .hero p {
+        .hero-description {
             max-width: 720px;
-            color: #b9c9df;
+            margin-top: 35px;
+            color: #c1d2e8;
             font-size: 19px;
-            margin-bottom: 35px;
+            line-height: 1.8;
         }
 
         .hero-buttons {
             display: flex;
             gap: 16px;
+            margin-top: 40px;
             flex-wrap: wrap;
         }
 
-        .btn {
+        .button {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             min-width: 190px;
-            min-height: 55px;
-            padding: 14px 25px;
+            height: 58px;
+            padding: 0 28px;
             border-radius: 8px;
-            font-size: 16px;
+            text-decoration: none;
+            font-size: 17px;
             font-weight: 700;
             transition: 0.2s;
         }
 
-        .btn-primary {
-            background: #1687ff;
+        .button-primary {
+            background: #168cff;
             color: #ffffff;
         }
 
-        .btn-primary:hover {
-            background: #0874e5;
-            transform: translateY(-2px);
+        .button-primary:hover {
+            background: #0879e8;
         }
 
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #1687ff;
+        .button-secondary {
+            border: 1px solid #168cff;
             color: #ffffff;
+            background: rgba(5, 11, 20, 0.3);
         }
 
-        .btn-outline:hover {
-            background: #1687ff;
-            transform: translateY(-2px);
-        }
-
-        /* =========================
-           GENERAL SECTIONS
-        ========================= */
-
-        section {
-            width: 100%;
-        }
-
-        .section-container {
-            width: 100%;
-            max-width: 1200px;
-            margin: auto;
-            padding: 90px 30px;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-heading .small {
-            color: #1687ff;
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 4px;
-            margin-bottom: 10px;
-        }
-
-        .section-heading h2 {
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
-
-        .section-heading p {
-            color: #9fb2ce;
-            max-width: 650px;
-            margin: auto;
-            font-size: 17px;
+        .button-secondary:hover {
+            background: #168cff;
         }
 
         /* =========================
@@ -235,52 +211,69 @@
         ========================= */
 
         .services {
-            background: #0a1220;
+            padding: 100px 7%;
+            background: #08111e;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-header .eyebrow {
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 42px;
+        }
+
+        .section-header p {
+            color: #a9bdd5;
+            font-size: 17px;
+            margin-top: 15px;
         }
 
         .service-grid {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            gap: 24px;
         }
 
         .service-card {
-            background: #101d30;
-            border: 1px solid #263953;
-            border-radius: 12px;
-            padding: 35px 28px;
+            padding: 32px;
+            background: #0d192b;
+            border: 1px solid #233954;
+            border-radius: 14px;
             text-align: center;
-            transition: 0.2s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: #1687ff;
         }
 
         .service-icon {
-            width: 65px;
-            height: 65px;
-            margin: 0 auto 20px;
-
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 22px;
             display: flex;
             align-items: center;
             justify-content: center;
-
-            background: #1687ff;
             border-radius: 50%;
-
-            font-size: 28px;
+            border: 1px solid #168cff;
+            color: #168cff;
+            font-size: 24px;
         }
 
         .service-card h3 {
+            margin: 0 0 12px;
             font-size: 22px;
-            margin-bottom: 12px;
         }
 
         .service-card p {
-            color: #9fb2ce;
-            font-size: 15px;
+            margin: 0;
+            color: #a9bdd5;
+            line-height: 1.7;
         }
 
         /* =========================
@@ -288,80 +281,22 @@
         ========================= */
 
         .contact {
-            background: #070d18;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .contact-card {
-            background: #101d30;
-            border: 1px solid #263953;
-            border-radius: 12px;
-            padding: 35px 25px;
+            padding: 90px 7%;
             text-align: center;
         }
 
-        .contact-icon {
-            width: 60px;
-            height: 60px;
-            margin: 0 auto 18px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: #1687ff;
-            border-radius: 50%;
-            font-size: 25px;
+        .contact h2 {
+            margin: 0 0 15px;
+            font-size: 40px;
         }
 
-        .contact-card h3 {
-            margin-bottom: 10px;
-            font-size: 21px;
+        .contact p {
+            color: #a9bdd5;
+            font-size: 17px;
         }
 
-        .contact-card p {
-            color: #a9bdd8;
-            word-break: break-word;
-        }
-
-        /* =========================
-           CTA
-        ========================= */
-
-        .cta {
-            background: #1687ff;
-            text-align: center;
-        }
-
-        .cta-content {
-            max-width: 850px;
-            margin: auto;
-            padding: 90px 30px;
-        }
-
-        .cta h2 {
-            font-size: 46px;
-            margin-bottom: 15px;
-        }
-
-        .cta p {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        .cta .btn {
-            background: #050b15;
-            color: #ffffff;
-        }
-
-        .cta .btn:hover {
-            background: #101d30;
-            transform: translateY(-2px);
+        .contact-button {
+            margin-top: 25px;
         }
 
         /* =========================
@@ -369,11 +304,10 @@
         ========================= */
 
         footer {
-            background: #050b15;
-            border-top: 1px solid #1b2a40;
+            padding: 30px 7%;
+            border-top: 1px solid #18263a;
             text-align: center;
-            padding: 25px 20px;
-            color: #8195b1;
+            color: #7389a5;
             font-size: 14px;
         }
 
@@ -384,7 +318,7 @@
         @media (max-width: 800px) {
 
             .navbar {
-                padding: 12px 20px;
+                padding: 0 20px;
             }
 
             .nav-links {
@@ -395,62 +329,69 @@
                 font-size: 14px;
             }
 
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .logo {
+                width: 40px;
+                height: 40px;
+            }
+
             .hero-content {
                 padding: 70px 25px;
             }
 
-            .hero {
-                min-height: 600px;
+            .hero h1 {
+                font-size: 55px;
+                letter-spacing: -2px;
             }
 
-            .service-grid,
-            .contact-grid {
+            .hero-description {
+                font-size: 17px;
+            }
+
+            .service-grid {
                 grid-template-columns: 1fr;
             }
 
-            .section-container {
-                padding: 70px 20px;
-            }
-
-            .section-heading h2 {
-                font-size: 34px;
-            }
-
-            .cta h2 {
-                font-size: 35px;
+            .services,
+            .contact {
+                padding-left: 25px;
+                padding-right: 25px;
             }
         }
 
         @media (max-width: 550px) {
 
             .navbar {
-                min-height: auto;
-                flex-direction: column;
-                gap: 15px;
-                padding: 15px;
+                height: auto;
+                min-height: 75px;
+                padding: 15px 18px;
             }
 
             .nav-links {
-                gap: 20px;
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
             }
 
             .brand-name {
-                font-size: 19px;
+                display: none;
             }
 
             .hero h1 {
-                font-size: 48px;
-            }
-
-            .hero p {
-                font-size: 16px;
+                font-size: 45px;
             }
 
             .hero-buttons {
                 flex-direction: column;
+                align-items: stretch;
             }
 
-            .btn {
+            .button {
                 width: 100%;
             }
         }
@@ -460,33 +401,47 @@
 <body>
 
     <!-- =========================
-         NAVIGATION
+         NAVBAR
     ========================== -->
 
-    <header>
-        <nav class="navbar">
+    <header class="navbar">
 
-            <a href="/" class="brand">
+        <a href="{% url 'home' %}" class="logo-area">
 
-                <!-- CORRECT DJANGO STATIC LOGO PATH -->
-                <img
-                    src="{% static 'images/logo.png' %}"
-                    alt="Signature Cuts Logo"
-                >
+            <img
+                src="{% static 'images/logo.png' %}"
+                alt="Signature Cuts Logo"
+                class="logo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
 
-                <div class="brand-name">
-                    SIGNATURE <span>CUTS</span>
-                </div>
-
-            </a>
-
-            <div class="nav-links">
-                <a href="/">Home</a>
-                <a href="#services">Services</a>
-                <a href="#contact">Contact</a>
+            <div class="logo-fallback">
+                SC
             </div>
 
+            <div class="brand-name">
+                SIGNATURE <span>CUTS</span>
+            </div>
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="#services">
+                Services
+            </a>
+
+            <a href="#contact">
+                Contact
+            </a>
+
         </nav>
+
     </header>
 
 
@@ -498,30 +453,38 @@
 
         <section class="hero">
 
+            <div class="hero-background"></div>
+
             <div class="hero-content">
 
-                <div class="hero-small">
+                <div class="eyebrow">
                     PREMIUM BARBER EXPERIENCE
                 </div>
 
                 <h1>
                     Look Sharp.<br>
-                    <span>Feel Confident.</span>
+                    <span class="blue">Feel Confident.</span>
                 </h1>
 
-                <p>
+                <p class="hero-description">
                     Welcome to Signature Cuts — where precision,
-                    style and confidence come together. Get a haircut
-                    that matches your signature.
+                    style and confidence come together.
+                    Get a haircut that matches your signature.
                 </p>
 
                 <div class="hero-buttons">
 
-                    <a href="#services" class="btn btn-primary">
+                    <a
+                        href="#services"
+                        class="button button-primary"
+                    >
                         Explore Services
                     </a>
 
-                    <a href="/book/" class="btn btn-outline">
+                    <a
+                        href="{% url 'book_appointment' %}"
+                        class="button button-secondary"
+                    >
                         Book Appointment
                     </a>
 
@@ -538,80 +501,76 @@
 
         <section class="services" id="services">
 
-            <div class="section-container">
+            <div class="section-header">
 
-                <div class="section-heading">
+                <div class="eyebrow">
+                    OUR SERVICES
+                </div>
 
-                    <div class="small">
-                        OUR SERVICES
+                <h2>
+                    Premium Grooming
+                </h2>
+
+                <p>
+                    Professional cuts and grooming designed
+                    to keep you looking your best.
+                </p>
+
+            </div>
+
+
+            <div class="service-grid">
+
+                <div class="service-card">
+
+                    <div class="service-icon">
+                        ✂
                     </div>
 
-                    <h2>
-                        Fresh Cuts. Every Time.
-                    </h2>
+                    <h3>
+                        Haircut
+                    </h3>
 
                     <p>
-                        Professional barbering services designed
-                        to keep you looking your best.
+                        A clean, professional haircut
+                        tailored to your style.
                     </p>
 
                 </div>
 
 
-                <div class="service-grid">
+                <div class="service-card">
 
-                    <div class="service-card">
-
-                        <div class="service-icon">
-                            ✂
-                        </div>
-
-                        <h3>
-                            Haircut
-                        </h3>
-
-                        <p>
-                            Clean, sharp and professionally styled
-                            haircuts tailored to your look.
-                        </p>
-
+                    <div class="service-icon">
+                        ✂
                     </div>
 
+                    <h3>
+                        Haircut + Beard
+                    </h3>
 
-                    <div class="service-card">
+                    <p>
+                        Complete grooming with a fresh
+                        haircut and professionally shaped beard.
+                    </p>
 
-                        <div class="service-icon">
-                            ✂
-                        </div>
+                </div>
 
-                        <h3>
-                            Haircut & Beard
-                        </h3>
 
-                        <p>
-                            Complete grooming with a fresh haircut
-                            and perfectly shaped beard.
-                        </p>
+                <div class="service-card">
 
+                    <div class="service-icon">
+                        ★
                     </div>
 
+                    <h3>
+                        Beard Trim
+                    </h3>
 
-                    <div class="service-card">
-
-                        <div class="service-icon">
-                            ★
-                        </div>
-
-                        <h3>
-                            Premium Cut
-                        </h3>
-
-                        <p>
-                            Our complete premium barber experience
-                            for customers who want the best.
-                        </p>
-
-                    </div>
+                    <p>
+                        Keep your beard sharp, clean
+                        and perfectly maintained.
+                    </p>
 
                 </div>
 
@@ -626,105 +585,21 @@
 
         <section class="contact" id="contact">
 
-            <div class="section-container">
+            <h2>
+                Ready for a Fresh Cut?
+            </h2>
 
-                <div class="section-heading">
+            <p>
+                Book your appointment with Signature Cuts today.
+            </p>
 
-                    <div class="small">
-                        GET IN TOUCH
-                    </div>
+            <div class="contact-button">
 
-                    <h2>
-                        Contact Signature Cuts
-                    </h2>
-
-                    <p>
-                        Have a question, need more information,
-                        or want to make an enquiry before booking?
-                    </p>
-
-                </div>
-
-
-                <div class="contact-grid">
-
-                    <div class="contact-card">
-
-                        <div class="contact-icon">
-                            ☎
-                        </div>
-
-                        <h3>
-                            Phone
-                        </h3>
-
-                        <p>
-                            08082868051
-                        </p>
-
-                    </div>
-
-
-                    <div class="contact-card">
-
-                        <div class="contact-icon">
-                            ✉
-                        </div>
-
-                        <h3>
-                            Email
-                        </h3>
-
-                        <p>
-                            Signaturecuts76@gmail.com
-                        </p>
-
-                    </div>
-
-
-                    <div class="contact-card">
-
-                        <div class="contact-icon">
-                            📍
-                        </div>
-
-                        <h3>
-                            Address
-                        </h3>
-
-                        <p>
-                            Eisman Junction, Back Gate Unuchima,
-                            Choosen Lodge
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             CALL TO ACTION
-        ========================== -->
-
-        <section class="cta">
-
-            <div class="cta-content">
-
-                <h2>
-                    Ready for Your Next Cut?
-                </h2>
-
-                <p>
-                    Book your appointment and experience
-                    Signature Cuts.
-                </p>
-
-                <a href="/book/" class="btn">
-                    Book Your Appointment
+                <a
+                    href="{% url 'book_appointment' %}"
+                    class="button button-primary"
+                >
+                    Book an Appointment
                 </a>
 
             </div>
@@ -740,7 +615,8 @@
 
     <footer>
 
-        © 2026 Signature Cuts. All Rights Reserved.
+        © 2026 Signature Cuts.
+        All rights reserved.
 
     </footer>
 

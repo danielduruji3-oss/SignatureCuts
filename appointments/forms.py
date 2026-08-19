@@ -1,11 +1,25 @@
-from datetime import date
-
 from django import forms
-
 from .models import Appointment, Barber, Service
 
 
 class AppointmentForm(forms.ModelForm):
+
+    barber = forms.ModelChoiceField(
+        queryset=Barber.objects.filter(is_available=True),
+        empty_label="- Select a barber -",
+        widget=forms.Select(attrs={
+            "class": "form-control",
+        }),
+    )
+
+    service = forms.ModelChoiceField(
+        queryset=Service.objects.filter(is_available=True),
+        empty_label="- Select a service -",
+        widget=forms.Select(attrs={
+            "class": "form-control",
+        }),
+    )
+
     class Meta:
         model = Appointment
         fields = [
@@ -16,20 +30,26 @@ class AppointmentForm(forms.ModelForm):
             "appointment_date",
             "appointment_time",
         ]
+
         widgets = {
-            "appointment_date": forms.DateInput(attrs={"type": "date"}),
-            "appointment_time": forms.TimeInput(attrs={"type": "time"}),
+            "customer_name": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Enter your full name",
+            }),
+
+            "customer_phone": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "Enter your phone number",
+                "type": "tel",
+            }),
+
+            "appointment_date": forms.DateInput(attrs={
+                "class": "form-control",
+                "type": "date",
+            }),
+
+            "appointment_time": forms.TimeInput(attrs={
+                "class": "form-control",
+                "type": "time",
+            }),
         }
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.fields["barber"].queryset = Barber.objects.filter(is_available=True)
-        self.fields["service"].queryset = Service.objects.filter(is_available=True)
-
-    def clean_appointment_date(self):
-        appointment_date = self.cleaned_data["appointment_date"]
-
-        if appointment_date < date.today():
-            raise forms.ValidationError("Please choose today or a future date.")
-
-        return appointment_date
