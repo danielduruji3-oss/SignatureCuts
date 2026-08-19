@@ -9,12 +9,17 @@
     <title>Book Appointment | Signature Cuts</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+.success-message {
+    background: #123d28;
+    border: 1px solid #20c76b;
+    color: #6ff0a5;
+    padding: 15px 18px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+}
         body {
             font-family: Arial, Helvetica, sans-serif;
             background: #070d18;
@@ -251,15 +256,15 @@
 
             <div class="booking-card">
 
-                <form method="POST">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
 
-                    {% csrf_token %}
-
-                    {% if form.non_field_errors %}
-                        <div class="error">
-                            {{ form.non_field_errors }}
-                        </div>
-                    {% endif %}
+    <form method="POST">
 
 
                     <div class="form-row">
