@@ -1,25 +1,372 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Book Appointment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Appointment | Signature Cuts</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #070d18;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+        nav {
+            height: 80px;
+            background: #050b15;
+            border-bottom: 1px solid #172236;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+
+        .logo span {
+            color: #1687ff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 35px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #1687ff;
+        }
+
+        /* PAGE */
+        .page {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 70px 20px;
+        }
+
+        .booking-container {
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .heading .small-title {
+            color: #1687ff;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #aab5c5;
+            font-size: 16px;
+        }
+
+        /* FORM CARD */
+        .booking-card {
+            background: #0d1625;
+            border: 1px solid #1c2a40;
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #e9eef7;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: 8px;
+            border: 1px solid #293a53;
+            background: #080f1c;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #1687ff;
+            box-shadow: 0 0 0 2px rgba(22,135,255,0.15);
+        }
+
+        select option {
+            background: #0d1625;
+            color: white;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* BUTTON */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #1687ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #0874e5;
+            transform: translateY(-1px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #1687ff;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            nav {
+                padding: 0 20px;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+
+            .page {
+                padding: 40px 15px;
+            }
+
+            .booking-card {
+                padding: 25px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Book an Appointment</h1>
 
-    <form method="post">
-        {% csrf_token %}
+    <!-- NAVBAR -->
+    <nav>
+        <a href="{% url 'home' %}" class="logo">
+            {% if 'logo.png' %}
+                <img src="{% static 'images/logo.png' %}" alt="Signature Cuts">
+            {% endif %}
+            SIGNATURE <span>CUTS</span>
+        </a>
 
-        {% for field in form %}
-            <p>
-                <label>{{ field.label }}</label><br>
-                {{ field }}
-                {{ field.errors }}
-            </p>
-        {% endfor %}
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#">Services</a>
+        </div>
+    </nav>
 
-        <button type="submit">Book Appointment</button>
-    </form>
 
-    <p><a href="{% url 'home' %}">Back to Home</a></p>
+    <!-- BOOKING PAGE -->
+    <main class="page">
+
+        <div class="booking-container">
+
+            <div class="heading">
+                <div class="small-title">SIGNATURE CUTS</div>
+                <h1>Book an Appointment</h1>
+                <p>Choose your barber, service and preferred time.</p>
+            </div>
+
+
+            <div class="booking-card">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="error">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.customer_name.id_for_label }}">
+                                Customer Name
+                            </label>
+
+                            {{ form.customer_name }}
+
+                            {% for error in form.customer_name.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="{{ form.customer_phone.id_for_label }}">
+                                Customer Phone
+                            </label>
+
+                            {{ form.customer_phone }}
+
+                            {% for error in form.customer_phone.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.barber.id_for_label }}">
+                                Barber
+                            </label>
+
+                            {{ form.barber }}
+
+                            {% for error in form.barber.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="{{ form.service.id_for_label }}">
+                                Service
+                            </label>
+
+                            {{ form.service }}
+
+                            {% for error in form.service.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.appointment_date.id_for_label }}">
+                                Appointment Date
+                            </label>
+
+                            {{ form.appointment_date }}
+
+                            {% for error in form.appointment_date.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="{{ form.appointment_time.id_for_label }}">
+                                Appointment Time
+                            </label>
+
+                            {{ form.appointment_time }}
+
+                            {% for error in form.appointment_time.errors %}
+                                <div class="error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Confirm Appointment
+                    </button>
+
+                </form>
+
+                <a href="{% url 'home' %}" class="back-link">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
 </body>
 </html>
