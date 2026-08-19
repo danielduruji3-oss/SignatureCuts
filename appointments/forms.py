@@ -4,24 +4,9 @@ from .models import Appointment, Barber, Service
 
 class AppointmentForm(forms.ModelForm):
 
-    barber = forms.ModelChoiceField(
-        queryset=Barber.objects.filter(is_available=True),
-        empty_label="- Select a barber -",
-        widget=forms.Select(attrs={
-            "class": "form-control",
-        }),
-    )
-
-    service = forms.ModelChoiceField(
-        queryset=Service.objects.filter(is_available=True),
-        empty_label="- Select a service -",
-        widget=forms.Select(attrs={
-            "class": "form-control",
-        }),
-    )
-
     class Meta:
         model = Appointment
+
         fields = [
             "customer_name",
             "customer_phone",
@@ -33,23 +18,40 @@ class AppointmentForm(forms.ModelForm):
 
         widgets = {
             "customer_name": forms.TextInput(attrs={
-                "class": "form-control",
-                "placeholder": "Enter your full name",
+                "placeholder": "Enter your name",
             }),
 
             "customer_phone": forms.TextInput(attrs={
-                "class": "form-control",
                 "placeholder": "Enter your phone number",
                 "type": "tel",
             }),
 
-            "appointment_date": forms.DateInput(attrs={
+            "barber": forms.Select(attrs={
                 "class": "form-control",
+            }),
+
+            "service": forms.Select(attrs={
+                "class": "form-control",
+            }),
+
+            "appointment_date": forms.DateInput(attrs={
                 "type": "date",
+                "class": "form-control",
             }),
 
             "appointment_time": forms.TimeInput(attrs={
-                "class": "form-control",
                 "type": "time",
+                "class": "form-control",
             }),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["barber"].queryset = Barber.objects.filter(
+            is_available=True
+        )
+
+        self.fields["service"].queryset = Service.objects.filter(
+            is_available=True
+        )
